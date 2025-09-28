@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Baixar Bíblia JFA</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;display:flex;
+      align-items:center;justify-content:center;height:100vh;margin:0;background:#f7f7f7}
+    .box{max-width:420px;padding:24px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);text-align:center}
+    .btn{display:inline-block;margin:10px;padding:10px 16px;border-radius:8px;border:1px solid #ddd;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="box" id="box">
+    <h2>Redirecionando...</h2>
+    <p id="msg">Aguarde — abrindo a loja correta.</p>
+    <div id="links" style="display:none;">
+      <p>Não foi redirecionado? Escolha manualmente:</p>
+      <a class="btn" id="btn-ios" href="#" target="_blank">App Store (iOS)</a>
+      <a class="btn" id="btn-android" href="#" target="_blank">Google Play (Android)</a>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const iosLink = "https://apps.apple.com/br/app/b%C3%ADblia-jfa-offline/id478686126";
+      const androidLink = "https://play.google.com/store/apps/details?id=com.bestweatherfor.bibleoffline_pt_ra";
+
+      const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      const isiOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      // set manual links always (fallback)
+      document.getElementById('btn-ios').href = iosLink;
+      document.getElementById('btn-android').href = androidLink;
+
+      // try automatic redirect
+      if (isAndroid) {
+        window.location.replace(androidLink);
+      } else if (isiOS) {
+        window.location.replace(iosLink);
+      } else {
+        // desktop or undetected: show manual buttons
+        document.getElementById('msg').textContent = "Dispositivo não identificado. Use os botões abaixo:";
+        document.getElementById('links').style.display = "block";
+      }
+
+      // as vezes redirect falha (bloqueio). Depois de 1.2s mostramos os botões para que usuário clique manual.
+      setTimeout(function(){
+        document.getElementById('links').style.display = "block";
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>
